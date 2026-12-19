@@ -30,3 +30,33 @@ h1 {
   margin: 0;
 }
 p { color: #b5c6d6; line-height: 1.6; }
+.spiral {
+  display: block;
+  width: min(360px, 75vw);
+  height: auto;
+  margin-top: 16px;
+  overflow: visible;
+}
+.guides { stroke: #55f5e0; stroke-width: 1; opacity: .15; }
+.spiral-rotor {
+  transform-origin: 180px 180px;
+  animation: spiral-turn 32s linear infinite;
+}
+.spiral-line {
+  fill: none;
+  stroke: #55f5e0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  filter: drop-shadow(0 0 5px #55f5e088);
+  animation: spiral-draw 7s ease-in-out infinite;
+}
+.spiral-points { fill: #55f5e0; }
+@keyframes spiral-turn { to { transform: rotate(360deg); } }
+@keyframes spiral-draw {
+  0%, 100% { stroke-dashoffset: 100; }
+  65%, 85% { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spiral-rotor, .spiral-line { animation: none; }
+}
